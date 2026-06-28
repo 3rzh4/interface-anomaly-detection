@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Analis Tanah Lidah Buaya</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- Daun Dekoratif -->
+  <div class="leaf-deco leaf1"></div>
+  <div class="leaf-deco leaf2"></div>
+  <div class="leaf-deco leaf3"></div>
+  <div class="leaf-deco leaf4"></div>
+  <div class="leaf-deco leaf5"></div>
+
+  <!-- Gambar Pot -->
+  <img src="{{ url_for('static', filename='pot.png') }}" alt="Pot Lidah Buaya" class="pot-img">
+
+  <!-- Efek Kabut -->
+  <div class="fog-bottom"></div>
+
+  <div class="container">
+    <h1>Analis Tanah <span>Lidah Buaya</span></h1>
+
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+      <input type="file" name="file" accept=".csv" required>
+      <button type="submit">📊 Upload & Proses</button>
+      <a href="{{ url_for('reset') }}" class="btn-reset">🔄 Reset</a>
+    </form>
+
+    {% if error_message %}
+      <div style="color:red; text-align:center; margin-bottom:20px;">
+        {{ error_message }}
+      </div>
+    {% endif %}
+
+    
+    {% if summary %}
+      <div class="cards">
+        {% for k,v in summary.items() %}
+          <div class="card">
+            <h3>{{ k }}</h3>
+            <p>{{ v }}</p>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="diagnosis-box">
+        <h2>Diagnosis Rata‑rata</h2>
+        <p>{{ diagnosis }}</p>
+      </div>
+
+      <div class="diagnosis-info">
+        <p><strong>📄 Jumlah Data:</strong> {{ jumlah_data }}</p>
+        <p><strong>✅ Jumlah Normal:</strong> {{ jumlah_normal }}</p>
+        <p><strong>🚨 Jumlah Anomali:</strong> {{ jumlah_anomali }}</p>
+        <p><strong>📈 Rata-rata Reconstruction Error:</strong> {{ re_avg }}</p>
+      </div>
+
+
+      <div class="summary-box overall">
+        <div class="summary-box overall {% if kualitas_tanah == 'Sangat Buruk' %}sangat-buruk{% endif %}">
+        <h3>Kondisi Tanah Keseluruhan</h3>
+        <p>{{ kualitas_tanah }}</p>
+      </div>
+
+      {% if table %}
+      <div class="results-box">
+        <h2>Hasil Lengkap</h2>
+        <a href="{{ url_for('download', filename=download_name) }}" class="btn-download">Download CSV</a>
+        <table>
+          <thead>
+            <tr>
+              {% for col in columns %}
+                <th>{{ col }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in table %}
+              <tr>
+                {% for col in columns %}
+                  <td>{{ row[col] }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</body>
+</html>
